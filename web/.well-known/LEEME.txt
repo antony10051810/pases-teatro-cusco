@@ -1,0 +1,1 @@
+Aquí va el archivo assetlinks.json que genera PWABuilder (ver README, sección 4).

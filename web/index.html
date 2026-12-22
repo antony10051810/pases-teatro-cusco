@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6b0f24">
+<title>Pases de Palco · Teatro Municipal del Cusco</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="vLogin" class="hide">
+ <div class="login">
+  <div class="logo"><b>Pases de Palco</b><span>Teatro Municipal del Cusco</span></div>
+  <div class="card" id="boxLogin">
+   <h3>Iniciar sesión</h3>
+   <label>Correo</label><input id="lCorreo" type="email" autocomplete="username">
+   <label>Contraseña</label><input id="lClave" type="password" autocomplete="current-password">
+   <button class="btn big" id="lEntrar" style="margin-top:14px">Entrar</button>
+   <div class="msg err" id="lMsg"></div>
+   <p class="hint" style="text-align:center;margin-top:14px">¿No tienes cuenta? <button class="link" id="lIrReg">Solicitar acceso</button></p>
+  </div>
+  <div class="card hide" id="boxReg">
+   <h3>Solicitar acceso</h3>
+   <label>Nombre y apellido</label><input id="rNombre">
+   <label>Correo</label><input id="rCorreo" type="email">
+   <label>Contraseña (mínimo 8 caracteres)</label><input id="rClave" type="password" autocomplete="new-password">
+   <button class="btn big" id="rEnviar" style="margin-top:14px">Enviar solicitud</button>
+   <div class="msg" id="rMsg"></div>
+   <p class="hint" style="text-align:center;margin-top:14px"><button class="link" id="rVolver">Volver a iniciar sesión</button></p>
+  </div>
+  <div class="card hide" id="boxDemo">
+   <h3>Modo demo · entrar como…</h3>
+   <div class="demo-users">
+    <button class="btn sec sm" data-demo="gerente@demo">Gerente</button>
+    <button class="btn sec sm" data-demo="impresion@demo">Encargada impresión</button>
+    <button class="btn sec sm" data-demo="control1@demo">Control 1</button>
+    <button class="btn sec sm" data-demo="control2@demo">Control 2</button>
+   </div>
+   <p class="hint">Contraseña de todas las cuentas demo: <b>demo1234</b>. Los datos de prueba se guardan solo en este navegador.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<section id="vApp" class="hide">
+ <div class="top">
+  <div class="in">
+   <div class="marca">Pases de Palco<small>Teatro Municipal del Cusco</small></div>
+   <div class="yo"><span id="yoNombre"></span><span class="chip" id="yoRol"></span><button class="salir" id="bSalir">Salir</button></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+ </div>
+ <div class="demo hide" id="bannerDemo">MODO DEMO · datos de prueba guardados solo en este navegador</div>
+ <div class="offline hide" id="bannerOff">Sin conexión a internet · revisa el wifi o los datos móviles</div>
+
+ <!-- PENDIENTE -->
+ <main id="tPend" class="hide">
+  <div class="card" style="max-width:520px;margin:20px auto;text-align:center">
+   <h2>Cuenta pendiente de aprobación</h2>
+   <p>Tu solicitud fue registrada. El administrador del teatro debe asignarte un rol (emisión o control) para que puedas usar el sistema.</p>
+   <button class="btn sec" onclick="location.reload()">Volver a comprobar</button>
+  </div>
+ </main>
+
+ <!-- EMITIR -->
+ <main id="tEmitir" class="hide">
+  <div class="grid">
+   <div>
+    <div class="card">
+     <h2>1 · Datos del evento</h2>
+     <label>Nombre del evento</label><input id="eNombre" placeholder="Ej. Grinch, una historia de Navidad">
+     <div class="r2">
+      <div><label>Fecha</label><input id="eFecha" type="date"></div>
+      <div><label>Hora</label><input id="eHora" type="time" value="18:00"></div>
+     </div>
+     <div class="hint" id="eFmt"></div>
+     <details style="margin-top:10px"><summary style="font-size:12.5px;cursor:pointer;color:var(--vino)">Otros textos del pase (normalmente no cambian)</summary>
+      <label>Lugar</label><input id="eLugar">
+      <label>Puerta</label><input id="ePuerta">
+      <label>Beneficiario</label><input id="eBenef">
+     </details>
+    </div>
+    <div class="card">
+     <h2>2 · Pases por palco</h2>
+     <table><thead><tr><th>Palco</th><th class="num">Cupo</th><th class="num">A emitir</th></tr></thead><tbody id="ePalcos"></tbody></table>
+     <div class="tot" id="eTot"></div>
+    </div>
+    <button class="btn big" id="eGo">Emitir pases y descargar Word</button>
+    <div class="bar hide" id="eBar"><i></i></div>
+    <div class="msg" id="eMsg"></div>
+   </div>
+   <div>
+    <div class="card prev">
+     <h2>Vista previa</h2>
+     <canvas id="cF" width="1586" height="602"></canvas>
+     <canvas id="cB" width="1586" height="602"></canvas>
+     <div class="hint">El QR de la vista previa es de ejemplo. Los QR reales se generan y firman en el servidor al emitir. El Word sale en A4 horizontal, con 6 pases por hoja y su reverso a continuación, listo para imprimir en dúplex.</div>
+    </div>
+   </div>
+  </div>
+ </main>
+
+ <!-- EVENTOS -->
+ <main id="tEventos" class="hide">
+  <div class="grid">
+   <div class="card"><h2>Eventos</h2><div id="evLista"></div></div>
+   <div>
+    <div class="card" id="evDet"><p class="hint">Elige un evento de la lista.</p></div>
+   </div>
+  </div>
+ </main>
+
+ <!-- PANEL -->
+ <main id="tPanel" class="hide">
+  <div class="card" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+   <div style="flex:1;min-width:220px"><label style="margin-top:0">Evento</label><select id="pEvento"></select></div>
+   <span class="hint" id="pAct"></span>
+  </div>
+  <div class="kpis" id="pKpis"></div>
+  <div class="card"><h3>Ocupación por palco</h3><div class="palcos" id="pPalcos"></div></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+   <div class="card"><h3>Intentos rechazados</h3><div id="pRech"></div></div>
+   <div class="card"><h3>Últimos ingresos</h3><div id="pUlt"></div></div>
+  </div>
+ </main>
+
+ <!-- PUERTA -->
+ <main id="tPuerta" class="hide">
+  <div class="puerta">
+   <div class="modo hide" id="qModo"><button class="on" data-m="ingreso">INGRESO</button><button data-m="salida">SALIDA</button></div>
+   <div class="cam">
+    <video id="qVid" playsinline muted></video>
+    <div class="marco hide" id="qMarco"></div>
+    <div class="info hide" id="qInfo">Apunta al código QR del pase</div>
+    <div class="start" id="qStart"><div style="font-size:54px">📷</div><button class="btn" id="qIniciar">Activar cámara</button><div class="hint" style="color:#ddd">La cámara se queda encendida: solo apunta a cada pase.</div></div>
+   </div>
+   <label class="btn sec foto">🖼️ Leer desde una foto<input id="qFoto" type="file" accept="image/*" capture="environment" class="hide"></label>
+   <div class="mini" id="qMini"></div>
+  </div>
+ </main>
+
+ <!-- AJUSTES -->
+ <main id="tAjustes" class="hide">
+  <div class="card">
+   <h2>Usuarios</h2>
+   <p class="hint" style="margin-top:-6px">Cada persona solicita acceso desde la pantalla de inicio. Aquí le asignas el rol y la activas. <b>Emisor</b>: genera y anula pases. <b>Control</b>: escanea en la puerta. <b>Admin</b>: todo.</p>
+   <div style="overflow-x:auto"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th class="num">Activo</th><th></th></tr></thead><tbody id="aUsers"></tbody></table></div>
+  </div>
+  <div class="card">
+   <h2>Palcos y cupos</h2>
+   <div style="overflow-x:auto"><table><thead><tr><th>Nombre (como se imprime)</th><th>Código</th><th class="num">Cupo</th><th class="num">Orden</th><th class="num">Activo</th><th></th></tr></thead><tbody id="aPalcos"></tbody></table></div>
+   <button class="btn sec sm" id="aNuevoPalco" style="margin-top:8px">+ Agregar palco</button>
+  </div>
+  <div class="card">
+   <h2>Configuración</h2>
+   <div class="r2">
+    <div><label>Prefijo de serie</label><input id="cPref"></div>
+    <div><label>Ubicación del QR</label><select id="cQr"><option value="frente">Frente (en lugar del sello)</option><option value="reverso">Reverso (recuadro de validación)</option></select></div>
+   </div>
+   <label>Lugar (texto por defecto)</label><input id="cLugar">
+   <label>Puerta (texto por defecto)</label><input id="cPuerta">
+   <label>Beneficiario (texto por defecto)</label><input id="cBenef">
+   <label style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="cReing"> Permitir salida y reingreso (una vez) durante el intermedio</label>
+   <button class="btn" id="cGuardar" style="margin-top:14px">Guardar configuración</button>
+  </div>
+  <div class="card hide" id="aDemo">
+   <h2>Modo demo</h2>
+   <button class="btn rojo sm" id="aReset">Borrar todos los datos de prueba</button>
+  </div>
+ </main>
+</section>
+
+<div class="res hide" id="qRes"></div>
+
+<script src="js/config.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/qrcode.min.js"></script>
+<script src="lib/jsqr.min.js"></script>
+<script src="js/docx-base.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/api.js"></script>
+<script src="js/pases.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
