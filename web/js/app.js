@@ -231,6 +231,7 @@ const Puerta = (() => {
     catch (e) { toast('No se pudo abrir la cámara. Revisa el permiso de cámara o usa “Leer desde una foto”.', 1); return }
     try { sessionStorage.setItem('tmc_cam', '1') } catch (e) {}
     const v = $('qVid'); v.srcObject = stream; await v.play();
+    prepararLuz();
     $('qStart').classList.add('hide'); $('qMarco').classList.remove('hide'); $('qInfo').classList.remove('hide');
     if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['qr_code'] }) } catch (e) { det = null } }
     bucle();
@@ -253,7 +254,26 @@ const Puerta = (() => {
     } catch (e) {}
     ocupado = false;
   }
-  function detener() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null } cancelAnimationFrame(raf); $('qStart').classList.remove('hide'); $('qMarco').classList.add('hide'); $('qInfo').classList.add('hide') }
+  let luz = false;
+  function pista() { return stream && stream.getVideoTracks()[0] }
+  async function ponerLuz(on) {
+    const t = pista(); if (!t) return false;
+    try { await t.applyConstraints({ advanced: [{ torch: on }] }); luz = on; } catch (e) { return false }
+    $('qLuz').textContent = luz ? '🔦 Apagar linterna' : '🔦 Encender linterna';
+    $('qLuz').classList.toggle('sec', !luz);
+    try { localStorage.setItem('tmc_luz', luz ? '1' : '0') } catch (e) {}
+    return true;
+  }
+  function prepararLuz() {
+    const t = pista(); let cap = {};
+    try { cap = t && t.getCapabilities ? t.getCapabilities() : {} } catch (e) {}
+    const tiene = !!cap.torch;
+    $('qLuz').classList.toggle('hide', !tiene); $('qLuzNo').classList.toggle('hide', tiene);
+    $('qLuz').onclick = async () => { if (!(await ponerLuz(!luz))) toast('No se pudo encender la linterna en este celular', 1) };
+    luz = false;
+    try { if (tiene && localStorage.getItem('tmc_luz') === '1') ponerLuz(true) } catch (e) {}
+  }
+  function detener() { luz = false; $('qLuz').classList.add('hide'); $('qLuzNo').classList.add('hide'); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null } cancelAnimationFrame(raf); $('qStart').classList.remove('hide'); $('qMarco').classList.add('hide'); $('qInfo').classList.add('hide') }
 
   async function procesar(txt) {
     if (txt === ultimo && Date.now() - ultimoT < 5000) return;
