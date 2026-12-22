@@ -222,7 +222,7 @@ const Puerta = (() => {
     $('qIniciar').onclick = iniciarCam;
     $('qFoto').onchange = leerFoto;
     $('qRes').onclick = cerrarRes;
-    $('qMini').textContent = YO.nombre + ' · ' + new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('qMini').textContent = YO.nombre + ' · ' + new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · versión ' + VERSION_APP;
     try { if (sessionStorage.getItem('tmc_cam') === '1') iniciarCam() } catch (e) {}
   }
   async function iniciarCam() {
@@ -356,5 +356,11 @@ const Ajustes = (() => {
   return { abrir };
 })();
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+const VERSION_APP = '1.2';
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const habia = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); setInterval(() => r.update(), 30 * 60 * 1000) }).catch(() => {});
+  // Cuando llega una versión nueva, recargar una sola vez para mostrarla
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia && !sessionStorage.getItem('tmc_recargado')) { sessionStorage.setItem('tmc_recargado', '1'); location.reload() } });
+}
 iniciar();
