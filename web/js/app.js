@@ -61,7 +61,7 @@ function mostrarLogin() {
   $('rEnviar').onclick = async () => {
     const n = $('rNombre').value.trim(), c = $('rCorreo').value.trim(), k = $('rClave').value;
     if (!n || !c || k.length < 8) { $('rMsg').className = 'msg err'; $('rMsg').textContent = 'Completa nombre, correo y una contraseña de al menos 8 caracteres.'; return }
-    try { await API.registrar(c, k, n); $('rMsg').className = 'msg'; $('rMsg').textContent = 'Solicitud enviada. Si te llega un correo de confirmación, ábrelo. Luego el administrador activará tu cuenta.' }
+    try { await API.registrar(c, k, n); if (await API.perfil()) return location.reload(); $('rMsg').className = 'msg'; $('rMsg').textContent = 'Solicitud enviada. Inicia sesión con tu correo y contraseña; el administrador activará tu cuenta.' }
     catch (e) { $('rMsg').className = 'msg err'; $('rMsg').textContent = errMsg(e) }
   };
   document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { $('lCorreo').value = b.dataset.demo; $('lClave').value = 'demo1234'; entrar() });

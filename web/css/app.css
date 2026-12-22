@@ -26,7 +26,9 @@ h2{font-size:17px;color:var(--vino);margin:0 0 12px}
 h3{font-size:14.5px;color:var(--vino);margin:0 0 10px}
 .card{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:16px}
-@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid>*{min-width:0}
+@media(max-width:880px){.grid,.grid2{grid-template-columns:1fr}}
 label{display:block;font-size:12px;font-weight:600;color:var(--gris);margin:10px 0 4px}
 input,select{width:100%;font-size:14px;font-weight:500;padding:9px 10px;border:1.5px solid #e3d2b8;border-radius:9px;background:var(--crema);color:var(--tinta)}
 input:focus,select:focus{outline:none;border-color:var(--oro);background:#fff}
