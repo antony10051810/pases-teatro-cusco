@@ -11,6 +11,7 @@ button,input,select{font-family:inherit}
 /* barra superior */
 .top{background:var(--vino);color:#fff;border-bottom:3px solid var(--oro);position:sticky;top:0;z-index:20}
 .top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .mini{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--oro);background:#f4c25a;flex:none}
 .marca{font-family:"Libre Baskerville",serif;font-weight:700;font-size:16px;line-height:1.15}
 .marca small{display:block;font-family:Poppins;font-weight:500;font-size:11px;opacity:.8}
 .yo{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px}
@@ -55,10 +56,12 @@ td input,td select{padding:6px 8px;font-size:13px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:99;max-width:92vw;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .toast.err{background:var(--bad)}
 /* login */
-.login{max-width:400px;margin:6vh auto;padding:0 16px}
+.login{max-width:420px;margin:0 auto;padding:4vh 16px 30px}
+#vLogin{min-height:100vh;background:linear-gradient(180deg,#f4c25a 0%,#fbe7c2 38%,#fdf6ea 70%)}
 .login .logo{text-align:center;margin-bottom:18px}
-.login .logo b{font-family:"Libre Baskerville",serif;color:var(--vino);font-size:22px;display:block}
-.login .logo span{color:var(--gris);font-size:13px}
+.login .logo img{width:min(78vw,300px);height:auto;border-radius:26px;box-shadow:0 10px 30px rgba(107,15,36,.25);display:block;margin:0 auto 14px}
+.login .logo b{font-family:"Libre Baskerville",serif;color:var(--vino);font-size:21px;display:block}
+.login .logo span{color:#7a5a3a;font-size:13px}
 .demo-users{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .link{background:none;border:none;color:var(--vino);font-weight:600;cursor:pointer;font-size:13px;padding:0;text-decoration:underline}
 /* eventos */

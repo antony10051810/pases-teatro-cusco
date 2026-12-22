@@ -6,16 +6,16 @@
 <meta name="theme-color" content="#6b0f24">
 <title>Pases de Palco · Teatro Municipal del Cusco</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="img/icono-192.png">
+<link rel="icon" href="img/icono-192.png?v=1.3">
 <link rel="apple-touch-icon" href="img/icono-192.png">
-<link rel="stylesheet" href="css/app.css?v=1.2">
+<link rel="stylesheet" href="css/app.css?v=1.3">
 </head>
 <body>
 
 <!-- ===================== LOGIN ===================== -->
 <section id="vLogin" class="hide">
  <div class="login">
-  <div class="logo"><b>Pases de Palco</b><span>Teatro Municipal del Cusco</span></div>
+  <div class="logo"><img src="img/logo.jpg" alt="Teatro Municipal del Cusco"><b>Sistema de Pases de Palco</b><span>Ingreso con código QR verificado</span></div>
   <div class="card" id="boxLogin">
    <h3>Iniciar sesión</h3>
    <label>Correo</label><input id="lCorreo" type="email" autocomplete="username">
@@ -50,7 +50,7 @@
 <section id="vApp" class="hide">
  <div class="top">
   <div class="in">
-   <div class="marca">Pases de Palco<small>Teatro Municipal del Cusco</small></div>
+   <img class="mini" src="img/logo-mini.jpg" alt=""><div class="marca">Pases de Palco<small>Teatro Municipal del Cusco</small></div>
    <div class="yo"><span id="yoNombre"></span><span class="chip" id="yoRol"></span><button class="salir" id="bSalir">Salir</button></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -61,7 +61,7 @@
  <!-- PENDIENTE -->
  <main id="tPend" class="hide">
   <div class="card" style="max-width:520px;margin:20px auto;text-align:center">
-   <h2>Cuenta pendiente de aprobación</h2>
+   <img src="img/logo.jpg" alt="" style="width:150px;border-radius:18px;margin-bottom:8px"><h2>Cuenta pendiente de aprobación</h2>
    <p>Tu solicitud fue registrada. El administrador del teatro debe asignarte un rol (emisión o control) para que puedas usar el sistema.</p>
    <button class="btn sec" onclick="location.reload()">Volver a comprobar</button>
   </div>
@@ -179,15 +179,15 @@
 
 <div class="res hide" id="qRes"></div>
 
-<script src="js/config.js?v=1.2"></script>
+<script src="js/config.js?v=1.3"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/qrcode.min.js"></script>
 <script src="lib/jsqr.min.js"></script>
 <script src="js/docx-base.js"></script>
-<script src="js/demo.js?v=1.2"></script>
-<script src="js/api.js?v=1.2"></script>
-<script src="js/pases.js?v=1.2"></script>
-<script src="js/app.js?v=1.2"></script>
+<script src="js/demo.js?v=1.3"></script>
+<script src="js/api.js?v=1.3"></script>
+<script src="js/pases.js?v=1.3"></script>
+<script src="js/app.js?v=1.3"></script>
 </body>
 </html>

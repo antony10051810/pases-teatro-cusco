@@ -356,7 +356,7 @@ const Ajustes = (() => {
   return { abrir };
 })();
 
-const VERSION_APP = '1.2';
+const VERSION_APP = '1.3';
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const habia = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); setInterval(() => r.update(), 30 * 60 * 1000) }).catch(() => {});
