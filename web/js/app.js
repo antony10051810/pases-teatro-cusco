@@ -259,7 +259,7 @@ const Puerta = (() => {
   async function ponerLuz(on) {
     const t = pista(); if (!t) return false;
     try { await t.applyConstraints({ advanced: [{ torch: on }] }); luz = on; } catch (e) { return false }
-    $('qLuz').textContent = luz ? '🔦 Apagar linterna' : '🔦 Encender linterna';
+    $('qLuz').textContent = luz ? 'Apagar linterna' : 'Encender linterna';
     $('qLuz').classList.toggle('sec', !luz);
     try { localStorage.setItem('tmc_luz', luz ? '1' : '0') } catch (e) {}
     return true;
@@ -356,7 +356,7 @@ const Ajustes = (() => {
   return { abrir };
 })();
 
-const VERSION_APP = '1.3';
+const VERSION_APP = '1.4';
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const habia = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); setInterval(() => r.update(), 30 * 60 * 1000) }).catch(() => {});
